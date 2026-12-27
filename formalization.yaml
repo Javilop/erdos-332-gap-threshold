@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős 332. A sharp threshold for increases in successive gaps"
+  description: >-
+    A difference is recurrent if infinitely many pairs of elements of the set
+    give that difference. For increasing sequences of natural numbers with a
+    uniform bound on the increase from one gap to the next, the recurrent
+    differences have bounded gaps precisely when bounded gaps in the sequence
+    return arbitrarily late. We classify the nondecreasing controls on gap
+    increases for which this implication holds uniformly. The threshold
+    persists at zero upper Banach density under divergent reciprocal sum and
+    a prescribed lower bound on counting. A separate example meets every
+    three-term window in its recurring differences while admitting infinitely
+    many almost disjoint translates and failing the progression hypothesis
+    in Formal Conjectures.
+  authors: ["Javi Lopez"]
+  responsible_maintainers: ["Javi Lopez"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B05", "05D10"]
+
+sources:
+  - title: "A sharp threshold for increases in successive gaps"
+    authors: ["Javi Lopez"]
+    type: "other"
+    relationship: "formalizes"
+    id: "https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a0f4047b7fef3976de205362b9b085ea607e6676/RISE.md"
+    location: "Result and proof, together with FREQUENCY.md"
+    note: >-
+      The author's earlier public project gives the mathematical argument
+      and its first Lean implementation. The present comparison isolates the
+      structural sufficient condition and its sharpness. It does not include
+      the separate descriptive-complexity classification.
+  - title: "A bounded-rise example outside two sufficient conditions"
+    authors: ["Javi Lopez"]
+    type: "other"
+    relationship: "formalizes"
+    id: "https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a0f4047b7fef3976de205362b9b085ea607e6676/PACKING.md"
+    location: "The displaced triangular blocks and SEPARATION.md"
+    note: >-
+      The guide includes an extra numerical non-recurrence check. The
+      compared theorem gives an infinite family of excluded differences
+      without naming the first one.
+  - title: "On Infinite-Difference Sets"
+    authors: ["C. L. Stewart", "R. Tijdeman"]
+    type: "paper"
+    relationship: "background"
+    id: "https://doi.org/10.4153/CJM-1979-085-6"
+    location: "Canadian Journal of Mathematics 31 (1979), page 897"
+    note: >-
+      Infinitely many bounded consecutive gaps are equivalent to at least
+      one positive recurrent difference. We use this classical observation
+      to frame the question about bounded gaps in the whole difference set.
+  - title: "Recurring Differences from Overlapping Arithmetic Progressions"
+    authors: ["Will Howe", "Grant Huffman", "Jensen Kohlmeyer", "Liam Kruer"]
+    type: "paper"
+    relationship: "background"
+    id: "https://hexagonmath.org/pdf/2611.00782v1"
+    location: "Theorem 1.1"
+    note: >-
+      We exhibit sets outside the precise progression hypothesis in the
+      catalogue. This does not dispute its sufficiency.
+  - title: "Erdős problem 332. Live audit and a sharp upper-Banach-density boundary"
+    type: "other"
+    relationship: "background"
+    id: "https://erdosproblemaday.com/report/332"
+    location: "Section 4, equations (16) and (17)"
+    note: >-
+      The translate packing condition in this working report motivates
+      the construction of infinitely many pairwise almost disjoint shifts.
+
+related_formalizations:
+  - id: "https://github.com/Javilop/erdos-332-syndetic-completeness/tree/a0f4047b7fef3976de205362b9b085ea607e6676"
+    relationship: "adapts"
+    note: >-
+      The earlier implementation by Javi Lopez with OpenAI Codex contains
+      the structural proof under Erdos332.Rise. We isolate its dependencies,
+      switch to public module exports, and combine the results in one
+      independently stated theorem for comparison.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean"
+    relationship: "adapts"
+    note: >-
+      The catalogue supplies D_A, HasBoundedGaps, the main question
+      signature and the overlapping-progression definitions. Its separate
+      solved variant cites PALOMAR-2026-12-20-000060 version 1. We copy
+      its predicate for the exclusion test and use no proof of that variant.
+
+status:
+  scope: >-
+    The comparison covers a sufficient condition for the main problem, its
+    converse under bounded rises, the sharp universal threshold, and sparse
+    witnesses. One displaced example excludes the two earlier criteria on
+    the same set. The high-count examples are separate. No decision for
+    every individual uncontrolled sequence is asserted. The isolated
+    Challenge placeholder is excluded from all proof imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos332.erdos_332_gap_threshold"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex (Astra)"
+      tool_setup: >-
+        Developed the gap argument, counterexamples and separations.
+        Implemented the Lean proofs and performed independent checks of
+        source alignment, declaration comparison and kernel replay.
+  notes: >-
+    Javi Lopez directed the project. Er Magnific acknowledges Magnific's
+    support for computation. The catalogue definitions and prior results
+    are credited to their authors.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (Astra)"]
+  notes: >-
+    Internal checks covered the domains and signs of differences, the
+    quantifiers for density and counting, and simultaneous separation.
+    The local comparator accepted the proof and rejected four altered
+    comparison targets. A fresh kernel replay succeeded. This is internal
+    review. Whether the criterion answers the open-ended question fully
+    is a matter of mathematical judgment.
+
+fidelity:
+  divergences: >-
+    We choose Rise.riseCondition for the catalogue answer slot. The
+    original theorem signature is a projection. The additional results
+    are explicit strengthening and separation statements. The older
+    UniformTails criterion in our other repository is a different
+    predicate. Neither the label of the original question nor the status
+    of any existing solution is part of the proof.
+
+alignment:
+  namespace: "Erdos332"
+  statements:
+    - source: "Erdős Problem 332, bounded rises, threshold and separation"
+      lean: "Erdos332.erdos_332_gap_threshold"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  We thank the authors of Mathlib and Formal Conjectures, Stewart and
+  Tijdeman, Howe, Huffman, Kohlmeyer and Kruer, and the authors of the
+  Erdős Problem a Day report for the questions and results guiding the
+  comparisons.

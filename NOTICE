@@ -1,0 +1,15 @@
+Recurring differences and successive gaps, Erdős problem 332
+Copyright 2026 Javi Lopez. Research and Lean proofs developed with OpenAI Codex (Astra).
+
+This project includes definitions and a question signature from
+FormalConjectures/ErdosProblems/332.lean, copyright 2025 The Formal Conjectures Authors,
+under the Apache License, Version 2.0. See LICENSE.
+https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean
+
+The copied definitions occur in Challenge.lean, Erdos332Proof/Basics.lean and
+Erdos332Proof/Reference332.lean. Solution.lean specializes the open-ended answer
+to a condition on consecutive gaps and proves its implication. The separate
+two-progression condition is the one in Formal Conjectures, which credits
+PALOMAR-2026-12-20-000060, version 1. The separation witnesses here show that
+this sufficient condition can fail on the examples. The earlier implication
+under that condition is neither reproved nor disputed here.

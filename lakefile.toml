@@ -1,0 +1,43 @@
+name = "Erdos332"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "Audit332"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos332Proof"
+roots = [
+  "Erdos332Proof.Basics",
+  "Erdos332Proof.Rise332",
+  "Erdos332Proof.Ramp332",
+  "Erdos332Proof.Copies332",
+  "Erdos332Proof.Thin332",
+  "Erdos332Proof.Threshold332",
+  "Erdos332Proof.Scheduled332",
+  "Erdos332Proof.Frequency332",
+  "Erdos332Proof.Harmonic332",
+  "Erdos332Proof.Local332",
+  "Erdos332Proof.Newton332",
+  "Erdos332Proof.Blocks332",
+  "Erdos332Proof.Separation332",
+  "Erdos332Proof.Certificate332",
+  "Erdos332Proof.Reference332",
+  "Erdos332Proof.Exclusion332",
+  "Erdos332Proof.Witness332",
+  "Erdos332Proof.Lacunary332",
+  "Erdos332Proof.Transfer332",
+  "Erdos332Proof.Double332",
+  "Erdos332Proof.Window332",
+]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit332"
