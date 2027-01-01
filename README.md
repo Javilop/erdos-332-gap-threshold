@@ -1,6 +1,8 @@
 # Erdős 332 · How fast can successive gaps grow?
 
-Javi Lopez · Er Magnific · 27 December 2026
+Javi Lopez · 27 December 2026
+
+The project name *Er Magnific* acknowledges Magnific’s support for computation.
 
 Mathematics and Lean development with OpenAI Codex (Astra)
 
